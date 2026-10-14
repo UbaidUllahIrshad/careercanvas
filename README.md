@@ -17,4 +17,3 @@ CareerCanvas is a job portal for candidates and employers. Candidates can search
 - Backend: Node.js, Express
 - Database: PostgreSQL with Prisma
 - Authentication: JSON Web Tokens
-
