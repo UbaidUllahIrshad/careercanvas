@@ -18,7 +18,3 @@ CareerCanvas is a job portal for candidates and employers. Candidates can search
 - Database: PostgreSQL with Prisma
 - Authentication: JSON Web Tokens
 
-
-
-
-```
