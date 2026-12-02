@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  namespace: {{.Values.namespace}}
+  name: {{.Values.postgres.name}}
+spec:
+  selector:
+    matchLabels:
+      app: {{.Values.postgres.app}}
+  serviceName: {{.Values.postgres.servicename}}
+  replicas: {{.Values.postgres.replicas}}
+  template:
+    metadata:
+      labels:
+        app: {{.Values.postgres.app}}
+    spec:
+      containers:
+      - name: {{.Values.postgres.container.name}}
+        image: {{.Values.postgres.container.image}}
+        ports:
+        - containerPort: {{.Values.postgres.container.port}}
+        env:
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: {{.Values.secret.name}}
+                key: POSTGRES_PASSWORD
+          - name: POSTGRES_USER
+            valueFrom:
+              configMapKeyRef:
+                name: {{.Values.configmap.name}}
+                key: POSTGRES_USER
+          - name: POSTGRES_DB
+            valueFrom:
+              configMapKeyRef:
+                name:  {{.Values.configmap.name}}
+                key:  POSTGRES_DB
+        volumeMounts:
+        - name: {{.Values.postgres.volume.name}}
+          mountPath: {{.Values.postgres.volume.mountPath}}
+  volumeClaimTemplates:
+  - metadata:
+      name: {{.Values.postgres.volume.name}}
+    spec:
+      accessModes: {{.Values.postgres.volume.accessModes}}
+      resources:
+        requests:
+          storage: {{.Values.postgres.volume.storage}}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: {{.Values.namespace}}
+  name: {{.Values.postgres.servicename}}
+spec:
+  selector:
+    app: {{.Values.postgres.app}}
+  ports:
+  - port: {{.Values.postgres.port}}
+    protocol: {{.Values.postgres.protocol}}
+    targetPort: {{.Values.postgres.targetPort}}
+

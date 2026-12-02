@@ -1,0 +1,68 @@
+namespace: careercanvas
+
+configmap:
+  name: careercanvas-configmap
+  PORT: "5000"
+  POSTGRES_USER: postgres
+  POSTGRES_DB: postgres
+  BASE_URL: "http://careercanvas.local/api"
+  CLIENT_URL: "http://careercanvas.local"
+
+
+secret:
+  name: careercanvas-secrets
+  POSTGRES_PASSWORD: am9icG9ydGFsOTA5MA==
+  DATABASE_URL: cG9zdGdyZXNxbDovL3Bvc3RncmVzOmpvYnBvcnRhbDkwOTBAcG9zdGdyZXMtc2VydmljZTo1NDMyL3Bvc3RncmVzP3NjaGVtYT1wdWJsaWM=
+  JWT_SECRET: bXlfc3VwZXJfc2VjcmV0X2p3dF9rZXlfMTIz
+
+  
+backend:
+  deploymentname: careercanvas-backend-depl
+  container:
+    name: careercanvas
+    image: ubaid393/jp-backend:v1
+    port: 5000
+  app: careercanvas-backend  # pod
+  servicename: careercanvas-backend-service
+  targetport: 5000
+  port: 5000
+
+
+frontend:
+  deploymentname:  careercanvas-frontend-depl
+  container:
+     name: careercanvas-frontend
+     image: ubaid393/jp-frontend:v1
+     port: 3000
+  app: careercanvas-frontend
+  servicename: careercanvas-frontend-service
+  port: 3000
+  protocol: TCP
+  targetport: 3000
+
+
+postgres:
+  name: postgre-statefulset
+  container:
+    name: postgres
+    image: postgres:15-alpine
+    port: 5432
+  app: postgres
+  servicename: postgres-service
+  replicas: 1
+  volume:
+     name: postgres-volume
+     mountPath: /var/lib/postgresql/data
+     accessModes: [ "ReadWriteOnce" ]
+     storage: 1Gi
+  port: 5432
+  protocol: TCP
+  targetPort: 5432
+
+
+Ingress:
+  name: careercanvas-ingress
+  label: careercanvas-ingress
+  classname: nginx
+  host: careercanvas.local
+    

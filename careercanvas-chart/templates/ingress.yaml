@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  namespace: {{.Values.namespace}}
+  name: {{.Values.Ingress.name}}
+  labels:
+    app.kubernetes.io/name: {{.Values.Ingress.label}}
+  annotations:
+    nginx.ingress.kubernetes.io/upstream-vhost: "localhost:3000"
+spec:
+  ingressClassName: {{.Values.Ingress.classname}}
+  rules:
+    - host: {{.Values.Ingress.host}}
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: {{.Values.backend.servicename}}
+                port:
+                  number: {{.Values.backend.port}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{.Values.frontend.servicename}}
+                port:
+                  number: {{.Values.frontend.port}}

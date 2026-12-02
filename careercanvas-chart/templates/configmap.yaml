@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configmap.name }}
+  namespace: {{ .Values.namespace }}
+data:
+  PORT: {{ .Values.configmap.PORT | quote }}
+  POSTGRES_USER: {{ .Values.configmap.POSTGRES_USER | quote }}
+  POSTGRES_DB: {{ .Values.configmap.POSTGRES_DB | quote }}
+  BASE_URL: {{ .Values.configmap.BASE_URL | quote }}
+  CLIENT_URL: {{ .Values.configmap.CLIENT_URL | quote }}

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: careercanvas
+  name: careercanvas-frontend-depl
+spec:
+  selector:
+    matchLabels:
+      app: careercanvas-frontend
+  template:
+    metadata:
+      labels:
+        app: careercanvas-frontend
+    spec:
+      containers:
+      - name: careercanvas-frontend
+        image: ubaid393/jp-frontend:v1
+        # resources:
+        #   limits:
+        #     memory: "128Mi"
+        #     cpu: "500m"
+        ports:
+        - containerPort: 3000
+        env:
+          - name: BASE_URL
+            valueFrom:
+              configMapKeyRef:
+                name: careercanvas-configmap
+                key: BASE_URL
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: careercanvas
+  name: careercanvas-frontend-service
+spec:
+  selector:
+    app: careercanvas-frontend
+  ports:
+  - port: 3000
+    protocol: TCP
+    targetPort: 3000
+
+              

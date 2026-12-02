@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: {{.Values.namespace}}
+  name: {{.Values.frontend.deploymentname}}
+spec:
+  selector:
+    matchLabels:
+      app: {{.Values.frontend.app}}
+  template:
+    metadata:
+      labels:
+        app: {{.Values.frontend.app}}
+    spec:
+      containers:
+        - name: {{.Values.frontend.container.name}}
+          image: {{.Values.frontend.container.image}}
+          # resources:
+          #   limits:
+          #     memory: "128Mi"
+          #     cpu: "500m"
+          ports:
+            - containerPort: {{.Values.frontend.container.port}}
+          env:
+            - name: BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: {{.Values.configmap.name}}
+                  key: BASE_URL
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: {{.Values.namespace}}
+  name: {{.Values.frontend.servicename}}
+spec:
+  selector:
+    app: {{.Values.frontend.app}}
+  ports:
+    - port: {{.Values.frontend.port}}
+      protocol: {{.Values.frontend.protocol}}
+      targetPort: {{.Values.frontend.targetport}}

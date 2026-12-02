@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  namespace: careercanvas
+  name: careercanvas-backend-depl
+spec:
+  selector:
+    matchLabels:
+      app: careercanvas-backend #1 must match
+  template:
+    metadata:
+      labels:
+        app: careercanvas-backend #1
+    spec:
+      containers:
+      - name: careercanvas # any name does not need to match
+        image: ubaid393/jp-backend:v1
+        # resources:
+        #   limits:
+        #     memory: "128Mi"
+        #     cpu: "500m"
+        ports:
+        - containerPort: 5000  #2 must match
+        env:
+
+          - name: DATABASE_URL
+            valueFrom: 
+              secretKeyRef:
+                name: careercanvas-secrets
+                key: DATABASE_URL
+          - name: PORT
+            valueFrom:
+              configMapKeyRef:
+                name: careercanvas-configmap
+                key: PORT
+          - name: CLIENT_URL
+            valueFrom:
+              configMapKeyRef:
+                name: careercanvas-configmap
+                key: CLIENT_URL
+          - name: JWT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: careercanvas-secrets
+                key: JWT_SECRET
+            
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: careercanvas
+  name: careercanvas-backend-service
+spec:
+  selector:
+    app: careercanvas-backend #1
+  ports:
+  - port: 5000 # can be any 
+    protocol: TCP
+    targetPort: 5000 #2
+

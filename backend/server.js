@@ -5,7 +5,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import authRoutes from './routes/authRoutes.js';
-import jobRoutes from './routes/jobRoutes.js';
+import jobRoutes from './routes/JobRoutes.js';
 import bookmarksRoutes from './routes/bookmarksRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
 
