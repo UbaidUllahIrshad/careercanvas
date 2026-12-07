@@ -1,4 +1,5 @@
-const BASE_URL = 'http://localhost:5000/api';
+// const BASE_URL = 'http://localhost:5000/api'; # before nginx
+const BASE_URL = '/api';
 
 export const apiRequest = async (endpoint, method = 'GET', body = null) => {
   const headers = {

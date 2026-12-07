@@ -11,7 +11,8 @@ const HomePageJobs = () => {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const data = await apiRequest('http://localhost:5000/api/');
+        // const data = await apiRequest('http://localhost:5000/api/'); before nginx
+        const data = apiRequest('/api/');
         setJobs(data);
       } catch (error) {
         console.warn('Backend offline or not found', error.message);
