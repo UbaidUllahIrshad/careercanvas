@@ -1,6 +1,0 @@
-project_name     = "career-canvas"
-key_name         = "career-canvas-key"
-host_os          = "linux"
-user_data_path   = "user_data.tpl"
-public_key_path  = "./career-canvas-keypair.pub"
-private_key_path = "./career-canvas-keypair.pem"
